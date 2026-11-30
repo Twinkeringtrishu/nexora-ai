@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXORA AI — LLM Orchestration, Automation &amp; Intelligence OS</title>
+  <link rel="stylesheet" href="/styles/design-system.css" />
+  <link rel="stylesheet" href="/styles/studio.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Collapsible Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-orb">N</div>
+        <div class="brand-text">
+          <div class="brand-title">NEXORA <span class="brand-ai">AI</span></div>
+          <div class="brand-sub">Orchestration OS v2.0</div>
+        </div>
+        <button id="sidebar-toggle" class="icon-btn" title="Collapse sidebar">☰</button>
+      </div>
+
+      <div class="workspace-box">
+        <label class="ws-label">WORKSPACE</label>
+        <select id="workspace-select" class="ws-select"></select>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="recent-projects">
+          <div class="rp-title">RECENT PIPELINES</div>
+          <div id="recent-projects-list" class="rp-list"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="search-wrap">
+            <span class="search-icon">⌕</span>
+            <input id="global-search" type="text" placeholder="Search pipelines, agents, KBs, prompts..." autocomplete="off" />
+            <div id="search-results" class="search-dropdown hidden"></div>
+          </div>
+          <button id="cmd-palette-btn" class="cmd-chip" title="Command Palette (Ctrl/Cmd + K)">
+            <span>⌘K</span> Command Palette
+          </button>
+        </div>
+
+        <div class="topbar-right">
+          <span id="demo-pill" class="demo-pill hidden" title="Contains seeded sample telemetry">DEMO MODE</span>
+          <button id="quick-create-btn" class="btn btn-primary btn-sm">+ Quick Create</button>
+          <div class="notif-wrap">
+            <button id="notif-btn" class="icon-btn" title="Notifications">
+              🔔 <span id="notif-badge" class="notif-badge hidden">0</span>
+            </button>
+            <div id="notif-dropdown" class="dropdown-panel hidden"></div>
+          </div>
+          <button id="help-btn" class="icon-btn" title="Contextual Help">?</button>
+          <div class="profile-chip" title="Principal AI Architect">
+            <div class="avatar">TA</div>
+            <span class="profile-name">Architect</span>
+          </div>
+        </div>
+      </header>
+
+      <main id="view-root" class="view-root"></main>
+    </div>
+  </div>
+
+  <!-- Modal / Dialog Root -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div id="modal-card" class="modal-card glass-panel"></div>
+  </div>
+
+  <!-- Command Palette -->
+  <div id="cmd-backdrop" class="modal-backdrop hidden">
+    <div class="cmd-modal glass-panel">
+      <input id="cmd-input" type="text" placeholder="Type a command or jump to module (e.g. 'studio', 'new pipeline', 'rag')..." />
+      <div id="cmd-list" class="cmd-list"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
